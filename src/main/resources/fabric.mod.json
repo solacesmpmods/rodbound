@@ -1,0 +1,23 @@
+{
+	"schemaVersion": 1,
+	"id": "rodbound",
+	"version": "${version}",
+	"name": "Rodbound",
+	"description": "Server-side. Links each fishing rod to the stasis chamber or redstone machine its own bobber set. Pearl chamber rods go on cooldown in PvP combat.",
+	"authors": ["You"],
+	"license": "CC0-1.0",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["io.github.rodbound.Rodbound"]
+	},
+	"mixins": ["rodbound.mixins.json"],
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	},
+	"breaks": {
+		"stasislatch": "*"
+	}
+}

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rodbound</title>
+<meta name="description" content="Rodbound is a server-side Fabric mod for Minecraft 26.2 that links each fishing rod to the ender pearl stasis chamber its own bobber set, so no other rod can fire it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b2326;--deep:#071719;--panel:#123236;--ink:#e8f4f1;--soft:#a9c9c3;--pearl:#4fe3c4;--gold:#f2c84b;--stone:#5d6468}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Pixelify Sans",Rubik,sans-serif;font-weight:600;line-height:1.05;margin:0}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:18px}
+a{color:var(--pearl)}
+code,pre{font-family:ui-monospace,Menlo,Consolas,monospace}
+code{background:var(--deep);padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--deep);padding:16px;border-radius:8px;margin:0}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--deep)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(44px,7vw,76px);color:var(--pearl)}
+.lede{font-size:clamp(18px,2vw,21px);color:var(--ink);max-width:34em;margin:18px 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:6px;font-weight:700;text-decoration:none;border:2px solid var(--pearl)}
+.btn.main{background:var(--pearl);color:var(--deep)}
+.btn.alt{color:var(--pearl)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.meta{color:var(--soft);font-size:14px;margin-top:14px}
+.art svg{width:100%;height:auto;display:block}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.art{order:-1;max-width:420px;margin:0 auto}}
+@keyframes rise{from{transform:translateY(0);opacity:.9}to{transform:translateY(-150px);opacity:0}}
+.bub{animation:rise 3.2s linear infinite}
+</style>
+<header class="band">
+ <div class="wrap hero">
+  <div>
+   <h1>Rodbound</h1>
+   <p class="lede">Each fishing rod remembers the stasis chamber its own bobber set. Fish, fight and reel with every other rod; only the linked one sends you home.</p>
+   <div class="btns">
+    <a class="btn main" id="dl" href="#install">Download</a>
+    <a class="btn alt" id="src" href="#install">Source on GitHub</a>
+   </div>
+   <p class="meta" id="ver">Server-side Fabric mod · Minecraft 26.2 · Players don't need to install anything</p>
+  </div>
+  <div class="art" aria-hidden="true">
+   <svg viewBox="0 0 400 340">
+    <defs>
+     <linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fa9d8"/><stop offset="1" stop-color="#1d5f8c"/></linearGradient>
+    </defs>
+    <!-- stone walls -->
+    <rect x="70" y="70" width="40" height="240" fill="#5d6468"/><rect x="70" y="70" width="8" height="240" fill="#737a7e"/>
+    <rect x="170" y="110" width="40" height="200" fill="#5d6468"/><rect x="202" y="110" width="8" height="200" fill="#4b5155"/>
+    <!-- water column -->
+    <rect x="110" y="110" width="60" height="170" fill="url(#w)" opacity=".92"/>
+    <!-- soul sand -->
+    <rect x="110" y="280" width="60" height="30" fill="#5b4334"/><rect x="118" y="288" width="10" height="6" fill="#3e2c22"/><rect x="146" y="296" width="12" height="6" fill="#3e2c22"/>
+    <!-- bubbles -->
+    <g fill="#d8f4ff" opacity=".85">
+     <rect class="bub" x="120" y="270" width="6" height="6"/><rect class="bub" x="150" y="262" width="5" height="5" style="animation-delay:-1.1s"/><rect class="bub" x="134" y="276" width="4" height="4" style="animation-delay:-2.2s"/>
+    </g>
+    <!-- ender pearl -->
+    <circle cx="140" cy="132" r="11" fill="#1f6b5f"/><circle cx="140" cy="132" r="7" fill="#4fe3c4"/><circle cx="137" cy="129" r="2.5" fill="#d7fff5"/>
+    <!-- open trapdoor, standing against the wall -->
+    <rect x="104" y="62" width="10" height="48" fill="#9c7a48"/><rect x="104" y="62" width="10" height="5" fill="#b9935c"/>
+    <!-- ledge and pressure plate -->
+    <rect x="170" y="100" width="80" height="10" fill="#737a7e"/>
+    <rect x="214" y="94" width="32" height="6" fill="#c98f3a"/><rect x="214" y="94" width="32" height="2" fill="#e2ad55"/>
+    <!-- bobber -->
+    <circle cx="230" cy="88" r="6" fill="#e8f4f1"/><path d="M224 88a6 6 0 0 1 12 0z" fill="#d6423a"/>
+    <!-- line to the rod -->
+    <path d="M230 82 C 270 20, 320 18, 352 44" fill="none" stroke="#e8f4f1" stroke-width="1.6" stroke-dasharray="3 3"/>
+    <!-- rod with glint -->
+    <rect x="348" y="40" width="9" height="96" rx="3" fill="#8a5a2b" transform="rotate(-28 352 88)"/>
+    <circle cx="352" cy="44" r="4" fill="#cfd6d8"/>
+    <!-- tooltip -->
+    <g transform="translate(228 150)">
+     <rect width="166" height="52" rx="4" fill="#100a1c" stroke="#3d1f7a" stroke-width="2"/>
+     <text x="10" y="20" fill="#ffffff" font-family="Pixelify Sans, sans-serif" font-size="13">Fishing Rod</text>
+     <text x="10" y="38" fill="#4fe3c4" font-family="Rubik, sans-serif" font-size="10.5">Linked to an ender pearl</text>
+     <text x="10" y="49" fill="#4fe3c4" font-family="Rubik, sans-serif" font-size="10.5">stasis chamber</text>
+    </g>
+    <rect x="0" y="310" width="400" height="30" fill="#2f3437"/>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<style>
+.how{background:var(--bg)}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.steps li{background:var(--panel);border-radius:8px;padding:18px}
+.steps b{display:block;color:var(--gold);font-family:"Pixelify Sans",Rubik,sans-serif;font-size:20px;font-weight:600;margin-bottom:6px}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band how">
+ <div class="wrap">
+  <h2>Why it exists</h2>
+  <p style="max-width:44em;margin:0 0 24px">In vanilla Minecraft, each player has a single bobber, so using <em>any</em> fishing rod reels in the bobber holding your stasis chamber and teleports you. A chamber also fires on its own if its chunk loads while you're away. Rodbound fixes both.</p>
+  <ol class="steps">
+   <li><b>Cast</b>Your bobber lands on a wooden or weighted pressure plate next to a trapdoor. That rod is now linked.</li>
+   <li><b>Leave</b>The plate stays held whether or not the bobber or its chunk is loaded, through restarts too.</li>
+   <li><b>Fish freely</b>Your other rods cast and reel as normal, even identical ones, anywhere in any dimension.</li>
+   <li><b>Fire</b>Use the linked rod from anywhere. The chamber closes, you teleport, and the rod is plain again.</li>
+  </ol>
+ </div>
+</section>
+
+<style>
+.feat{background:var(--deep)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.cols h3{margin:0 0 8px;font-size:20px}
+.cols p{margin:0 0 10px}
+.tag{display:inline-block;padding:2px 10px;border-radius:4px;font-size:14px;font-weight:500;margin:2px 0 10px}
+.tag.p{background:#0f3a33;color:var(--pearl)}.tag.r{background:#3a1414;color:#ff8a7a}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band feat">
+ <div class="wrap cols">
+  <div>
+   <h2>Pearl chambers and machines</h2>
+   <p>When a rod links, Rodbound looks for an ender pearl within 16 blocks of the plate and labels the rod:</p>
+   <span class="tag p">Linked to an ender pearl stasis chamber</span><br>
+   <span class="tag r">Linked to a redstone machine</span>
+   <p>Throwing the pearl in after casting works: a machine link becomes a pearl chamber link as soon as a pearl turns up in range. It never switches back.</p>
+  </div>
+  <div>
+   <h2>Combat cooldown</h2>
+   <p>Hitting another player, or being hit by one, puts both of you in combat for 15 minutes. Each new hit restarts the timer, and arrows and other projectiles count.</p>
+   <p>While you're in combat, rods linked to pearl chambers can't fire them and show the vanilla cooldown sweep. Redstone machine rods and plain rods work as normal. Combat lasts through relogs and ends when you die.</p>
+  </div>
+ </div>
+</section>
+
+<style>
+.ops{background:var(--bg)}
+.cmd{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;max-width:880px}
+.cmd div{display:grid;grid-template-columns:minmax(0,22em) minmax(0,1fr);gap:6px 18px;align-items:baseline;background:var(--panel);border-radius:8px;padding:14px 16px}
+@media(max-width:640px){.cmd div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band ops">
+ <div class="wrap">
+  <h2>Operator command</h2>
+  <div class="cmd">
+   <div><code>/rodbound</code><span>Shows the current settings.</span></div>
+   <div><code>/rodbound pearlradius &lt;1-128&gt;</code><span>How many blocks from the plate to look for a pearl. The default is 16.</span></div>
+   <div><code>/rodbound combatcooldown &lt;time&gt;</code><span>Takes times like <code>15m</code>, <code>90s</code> or <code>1h30m</code>, up to 24 hours. <code>0</code> turns combat off.</span></div>
+   <div><code>/rodbound combat clear &lt;players&gt;</code><span>Takes players out of combat.</span></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.inst{background:var(--deep)}
+.inst ol{margin:0;padding-left:22px;max-width:46em}
+.inst li{margin-bottom:10px}
+.warn{border-left:4px solid var(--gold);background:var(--panel);padding:12px 16px;border-radius:0 8px 8px 0;max-width:46em;margin-top:22px}
+footer{background:var(--deep);color:var(--soft);font-size:14px;border-top:1px solid var(--panel)}
+</style>
+<section class="band inst" id="install">
+ <div class="wrap">
+  <h2>Install</h2>
+  <ol>
+   <li>Download the latest <code>rodbound</code> jar.</li>
+   <li>Put it in your server's <code>mods</code> folder alongside <a href="https://modrinth.com/mod/fabric-api">Fabric API</a>.</li>
+   <li>Start the server. It needs Minecraft 26.2, Fabric Loader 0.19.3 or newer, and Java 25.</li>
+  </ol>
+  <p class="warn"><b>Replacing Stasis Latch?</b> Remove it first, because the server won't start with both. Chambers set with Stasis Latch are imported the first time Rodbound starts.</p>
+ </div>
+</section>
+
+<footer class="band" style="padding-block:24px">
+ <div class="wrap">Rodbound is released under CC0. Not an official Minecraft product; not approved by or associated with Mojang or Microsoft.</div>
+</footer>
+
+<script>
+{
+  // On GitHub Pages the address is <owner>.github.io/<repo>/, which tells us where the releases are.
+  const host = location.hostname;
+  const owner = host.endsWith(".github.io") ? host.slice(0, -".github.io".length) : null;
+  const repo = location.pathname.split("/").filter(Boolean)[0] || "rodbound";
+  const dl = document.getElementById("dl");
+  const src = document.getElementById("src");
+  const ver = document.getElementById("ver");
+  if (owner) {
+    const base = "https://github.com/" + owner + "/" + repo;
+    src.href = base;
+    dl.href = base + "/releases/latest";
+    fetch("https://api.github.com/repos/" + owner + "/" + repo + "/releases/latest")
+      .then(r => r.ok ? r.json() : Promise.reject(r.status))
+      .then(rel => {
+        const jar = (rel.assets || []).find(a => /\.jar$/.test(a.name) && !/sources/.test(a.name));
+        if (!jar || !/^https:\/\//.test(jar.browser_download_url)) return;
+        dl.href = jar.browser_download_url;
+        dl.textContent = "Download " + String(rel.tag_name || "").replace(/[^\w.\-]/g, "");
+        ver.textContent = jar.name + " · " + Math.max(1, Math.round(jar.size / 1024)) + " KB · Minecraft 26.2 · Fabric";
+      })
+      .catch(() => {});
+  }
+}
+</script>
+</body>
+</html>
