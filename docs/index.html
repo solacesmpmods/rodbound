@@ -48,7 +48,7 @@ header{background:var(--deep)}
    <h1>Rodbound</h1>
    <p class="lede">Each fishing rod remembers the stasis chamber its own bobber set. Fish, fight and reel with every other rod; only the linked one sends you home.</p>
    <div class="btns">
-    <a class="btn main" id="dl" href="#install">Download</a>
+    <a class="btn main" id="dl" href="download/rodbound-1.2.0.jar">Download 1.2.0</a>
     <a class="btn alt" id="src" href="#install">Source on GitHub</a>
    </div>
    <p class="meta" id="ver">Server-side Fabric mod · Minecraft 26.2 · Players don't need to install anything</p>
@@ -172,7 +172,7 @@ footer{background:var(--deep);color:var(--soft);font-size:14px;border-top:1px so
  <div class="wrap">
   <h2>Install</h2>
   <ol>
-   <li>Download the latest <code>rodbound</code> jar.</li>
+   <li>Download the latest <code>rodbound</code> jar (<a href="download/rodbound-1.2.0.jar">rodbound-1.2.0.jar</a>).</li>
    <li>Put it in your server's <code>mods</code> folder alongside <a href="https://modrinth.com/mod/fabric-api">Fabric API</a>.</li>
    <li>Start the server. It needs Minecraft 26.2, Fabric Loader 0.19.3 or newer, and Java 25.</li>
   </ol>
@@ -196,7 +196,6 @@ footer{background:var(--deep);color:var(--soft);font-size:14px;border-top:1px so
   if (owner) {
     const base = "https://github.com/" + owner + "/" + repo;
     src.href = base;
-    dl.href = base + "/releases/latest";
     fetch("https://api.github.com/repos/" + owner + "/" + repo + "/releases/latest")
       .then(r => r.ok ? r.json() : Promise.reject(r.status))
       .then(rel => {

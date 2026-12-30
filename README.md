@@ -4,7 +4,7 @@ Server-side Fabric mod for Minecraft 26.2. Each fishing rod is linked to the pea
 
 ## Download
 
-Get the latest jar from the [Releases page](../../releases/latest). It needs Minecraft 26.2, Fabric Loader 0.19.3 or newer, Fabric API and Java 25.
+Download [`rodbound-1.2.0.jar`](docs/download/rodbound-1.2.0.jar), or the newest jar from the [Releases page](../../releases/latest). It needs Minecraft 26.2, Fabric Loader 0.19.3 or newer, Fabric API and Java 25.
 
 ## Install
 
@@ -49,7 +49,7 @@ Settings are saved with the world in `data/rodbound/state.dat`.
 
 ## Releasing
 
-Change `version` in `gradle.properties`, commit, then push a matching tag (`git tag v1.2.1 && git push --tags`). GitHub Actions builds the jar, runs the tests and publishes a release with the jar attached. The download site in `docs/` always links to the newest release. The jar is in `build/libs/`. This also runs the in-game tests; add `-x runGameTest` to skip them.
+Change `version` in `gradle.properties`, build, copy the new jar from `build/libs/` into `docs/download/` (and update its name in `docs/index.html` and above), commit, then push a matching tag (`git tag v1.2.1 && git push --tags`). GitHub Actions builds the jar, runs the tests and publishes a release with the jar attached. The download site in `docs/` always links to the newest release. The jar is in `build/libs/`. This also runs the in-game tests; add `-x runGameTest` to skip them.
 
 ## Code
 
